@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npm run check && npm run portfolio && node tests/public.mjs
+      - run: npm run check && npm run portfolio && node tests/public.mjs && node tests/total-order.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

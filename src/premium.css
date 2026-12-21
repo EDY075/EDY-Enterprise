@@ -395,3 +395,24 @@ button[aria-pressed="true"] {
     max-width: 100%;
   }
 }
+.orderTotal {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-inline-start: auto;
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.orderTotal strong {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+@media (max-width: 680px) {
+  .orderTotal {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

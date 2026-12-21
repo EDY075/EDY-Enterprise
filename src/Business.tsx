@@ -14,7 +14,12 @@ const money = (v: number) =>
   (v / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const cents = (v: unknown) =>
   Math.round(Number(String(v).replace(",", ".")) * 100);
-const date = (s: string) => s.slice(0, 10).split("-").reverse().join("/");
+const calendar = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "America/Sao_Paulo",
+});
+const businessDay = (s: string) =>
+  s.length === 10 ? s : calendar.format(new Date(s));
+const date = (s: string) => businessDay(s).split("-").reverse().join("/");
 const form = (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
   return Object.fromEntries(new FormData(e.currentTarget));
@@ -121,10 +126,14 @@ function Dashboard(p: Props) {
     b = d.business || blank(),
     ledger = books(d);
   const [days, period] = useState(30);
-  const now = Date.now(),
+  const currentDay = today(),
+    now = Date.parse(currentDay + "T12:00:00Z"),
     limit = new Date(now - (days - 1) * 86400000).toISOString().slice(0, 10);
   const billed = b.sales.filter((s) => s.status === "faturada");
-  const cash = ledger.filter((m) => m.at.slice(0, 10) >= limit);
+  const inPeriod = (day: string) => day >= limit && day <= currentDay;
+  const cash = ledger
+    .map((m) => ({ ...m, day: businessDay(m.at) }))
+    .filter((m) => inPeriod(m.day));
   const open = billed.reduce((s, v) => s + due(v), 0),
     pay = d.invoices
       .filter((i) => i.status === "liberada")
@@ -133,7 +142,7 @@ function Dashboard(p: Props) {
     {
       title: "Vendas faturadas",
       value: billed
-        .filter((s) => s.at >= limit)
+        .filter((s) => inPeriod(businessDay(s.at)))
         .reduce((v, s) => v + sum(s.lines), 0),
       icon: TrendingUp,
       page: "sales",
@@ -169,9 +178,7 @@ function Dashboard(p: Props) {
       end = new Date(now - (days - 1 - (i + 1) * width) * 86400000)
         .toISOString()
         .slice(0, 10);
-    const rows = cash.filter(
-      (r) => r.at.slice(0, 10) >= start && r.at.slice(0, 10) < end,
-    );
+    const rows = cash.filter((r) => r.day >= start && r.day < end);
     return {
       start,
       in: rows.reduce((s, m) => s + Math.max(0, m.v), 0),
@@ -443,14 +450,20 @@ function Sales(p: Props) {
   const b = p.data.business || blank(),
     collect = p.page === "receivables";
   const rows = b.sales.filter((s) => !collect || s.status === "faturada");
-  const [n, lines] = useState(1),
+  const [totals, setTotals] = useState<number[]>([0]),
     [open, show] = useState(false);
+  const n = totals.length;
+  const total = totals.reduce((a, b) => a + b, 0);
+  const toggleOrder = () => {
+    setTotals([0]);
+    show(!open);
+  };
   const name = (id: string) => b.customers.find((c) => c.id === id)?.name || id;
   return (
     <div className="stack">
       {!collect && can(p) && (
         <div className="actions">
-          <button className="primary" onClick={() => show(!open)}>
+          <button className="primary" onClick={toggleOrder}>
             {open ? "Fechar pedido" : "Nova venda"}
           </button>
         </div>
@@ -458,6 +471,18 @@ function Sales(p: Props) {
       {open && (
         <form
           className="panel stack"
+          onChange={(e) => {
+            const data = new FormData(e.currentTarget);
+            setTotals(
+              Array.from({ length: n }, (_, i) => {
+                const qty = Number(data.get("qty" + i));
+                const price = cents(data.get("price" + i));
+                return qty > 0 && price > 0 && Number.isSafeInteger(qty)
+                  ? qty * price
+                  : 0;
+              }),
+            );
+          }}
           onSubmit={async (e) => {
             const f = form(e);
             const items = Array.from({ length: n }, (_, i) => ({
@@ -474,8 +499,7 @@ function Sales(p: Props) {
                 lines: items,
               })
             ) {
-              show(false);
-              lines(1);
+              toggleOrder();
             }
           }}
         >
@@ -533,15 +557,24 @@ function Sales(p: Props) {
             <button
               type="button"
               disabled={n === 60}
-              onClick={() => lines(n + 1)}
+              onClick={() => setTotals([...totals, 0])}
             >
               Adicionar item
             </button>
             {n > 1 && (
-              <button type="button" onClick={() => lines(n - 1)}>
+              <button
+                type="button"
+                onClick={() => setTotals(totals.slice(0, -1))}
+              >
                 Remover último
               </button>
             )}
+            <output className="orderTotal" aria-live="polite">
+              Total do pedido{" "}
+              <strong>
+                {Number.isSafeInteger(total) ? money(total) : "—"}
+              </strong>
+            </output>
             <button className="primary">Registrar pedido</button>
           </div>
         </form>
