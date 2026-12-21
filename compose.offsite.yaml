@@ -1,0 +1,18 @@
+services:
+  offsite:
+    image: restic/restic:0.18.0
+    user: "1000:1000"
+    read_only: true
+    restart: on-failure
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    networks: [front]
+    volumes:
+      - archive:/source:ro
+      - ./infra/offsite.sh:/offsite.sh:ro
+      - ./.cache/offsite:/run/offsite:ro
+    environment:
+      RESTIC_REPOSITORY_FILE: /run/offsite/repository
+      RESTIC_PASSWORD_FILE: /run/offsite/password
+      AWS_SHARED_CREDENTIALS_FILE: /run/offsite/credentials
+    entrypoint: ["/bin/sh","/offsite.sh"]

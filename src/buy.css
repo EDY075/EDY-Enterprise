@@ -1,0 +1,103 @@
+.buy-line,
+.buy-measure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.buy-line + .buy-line {
+  border-top: 1px solid var(--line);
+}
+.buy-small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.buy-block,
+.buy-line-edit {
+  padding: 14px;
+  background: var(--sub);
+  border-radius: 8px;
+}
+label.buy-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+label.buy-check input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.buy-split {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: start;
+}
+.buy-measure strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 1.35rem;
+}
+.buy-decision meter {
+  width: 100%;
+  height: 12px;
+  background: transparent;
+}
+.buy-decision meter::-webkit-meter-bar {
+  background: var(--warn);
+  border: none;
+}
+.buy-decision meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+}
+.buy-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  margin: 10px auto;
+}
+.buy-back {
+  display: none;
+}
+.buy-list tbody tr {
+  cursor: pointer;
+}
+.buy-list th button,
+.buy-list td button {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+.buy-list tbody tr.selected {
+  background: var(--sel);
+}
+.buy-list tr.selected td:first-child {
+  box-shadow: inset 3px 0 var(--accent);
+  color: var(--accent);
+}
+.buy-list tbody tr:hover {
+  background: var(--sub);
+}
+@media (max-width: 940px) {
+  .buy-split {
+    grid-template-columns: 1fr;
+  }
+  .buy-editor,
+  .buy-detail .buy-list {
+    display: none;
+  }
+  .buy-detail .buy-editor,
+  .buy-decision .buy-back {
+    display: block;
+  }
+  .buy-list td,
+  .buy-list th {
+    padding-inline: 6px;
+  }
+}

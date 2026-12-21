@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="EDY" targetNamespace="urn:edy:enterprise">
+<bpmn:process id="Venda" name="Venda e recebimento" isExecutable="false">
+<bpmn:startEvent id="N0" name="Início"/>
+<bpmn:userTask id="N1" name="Registrar pedido"/>
+<bpmn:exclusiveGateway id="N2" name="Há saldo?"/>
+<bpmn:endEvent id="N3" name="Sem estoque"/>
+<bpmn:serviceTask id="N4" name="Baixar estoque e abrir título"/>
+<bpmn:userTask id="N5" name="Registrar recebimento"/>
+<bpmn:exclusiveGateway id="N6" name="Saldo zerado?"/>
+<bpmn:endEvent id="N7" name="Quitado"/>
+<bpmn:sequenceFlow id="F0" sourceRef="N0" targetRef="N1" name=""/>
+<bpmn:sequenceFlow id="F1" sourceRef="N1" targetRef="N2" name=""/>
+<bpmn:sequenceFlow id="F2" sourceRef="N2" targetRef="N3" name="Não"/>
+<bpmn:sequenceFlow id="F3" sourceRef="N2" targetRef="N4" name="Sim"/>
+<bpmn:sequenceFlow id="F4" sourceRef="N4" targetRef="N5" name=""/>
+<bpmn:sequenceFlow id="F5" sourceRef="N5" targetRef="N6" name=""/>
+<bpmn:sequenceFlow id="F6" sourceRef="N6" targetRef="N5" name="Não"/>
+<bpmn:sequenceFlow id="F7" sourceRef="N6" targetRef="N7" name="Sim"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diagrama"><bpmndi:BPMNPlane id="Plano" bpmnElement="Venda">
+<bpmndi:BPMNShape id="S0" bpmnElement="N0"><dc:Bounds x="50" y="150" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S1" bpmnElement="N1"><dc:Bounds x="140" y="128" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S2" bpmnElement="N2"><dc:Bounds x="320" y="143" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S3" bpmnElement="N3"><dc:Bounds x="327" y="30" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S4" bpmnElement="N4"><dc:Bounds x="450" y="128" width="138" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S5" bpmnElement="N5"><dc:Bounds x="655" y="128" width="132" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S6" bpmnElement="N6"><dc:Bounds x="860" y="143" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S7" bpmnElement="N7"><dc:Bounds x="1000" y="150" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="E0" bpmnElement="F0"><di:waypoint x="86" y="168"/><di:waypoint x="140" y="168"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E1" bpmnElement="F1"><di:waypoint x="260" y="168"/><di:waypoint x="320" y="168"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E2" bpmnElement="F2"><di:waypoint x="345" y="143"/><di:waypoint x="345" y="66"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E3" bpmnElement="F3"><di:waypoint x="370" y="168"/><di:waypoint x="450" y="168"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E4" bpmnElement="F4"><di:waypoint x="588" y="168"/><di:waypoint x="655" y="168"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E5" bpmnElement="F5"><di:waypoint x="787" y="168"/><di:waypoint x="860" y="168"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E6" bpmnElement="F6"><di:waypoint x="885" y="193"/><di:waypoint x="885" y="302"/><di:waypoint x="721" y="302"/><di:waypoint x="721" y="208"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="E7" bpmnElement="F7"><di:waypoint x="910" y="168"/><di:waypoint x="1000" y="168"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

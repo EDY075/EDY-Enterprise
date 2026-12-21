@@ -1,0 +1,34 @@
+name: Validar EDY Enterprise
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Definir pasta
+        run: |
+          if [ -f release/package.json ]; then echo "APP=release" >> "$GITHUB_ENV"; else echo "APP=." >> "$GITHUB_ENV"; fi
+      - name: Compilar e verificar
+        run: |
+          cd "$APP"
+          npm ci
+          npm run verify
+          npm run test:pg
+          node tests/smoke.mjs
+          npm audit --omit=dev --audit-level=high
+      - name: Implantar em ambiente descartável e verificar recuperação
+        run: |
+          cd "$APP"
+          node infra/delivery.mjs
+          docker save edy-enterprise:rc3 | gzip > "$RUNNER_TEMP/edy-$GITHUB_SHA.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edy-${{ github.sha }}
+          path: ${{ runner.temp }}/edy-*.tar.gz
+          retention-days: 7

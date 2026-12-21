@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+data/
+dist/
+.env*
+*.log
+*.tsbuildinfo
+*.backup.json
+dist-public/

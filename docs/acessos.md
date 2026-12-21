@@ -1,0 +1,7 @@
+# Administração por filial
+
+Entre como Bianca e abra Configurações. Selecione um usuário não administrador, defina consulta, suspensão ou acesso conforme o perfil e registre a justificativa. Em contas financeiras, marque ações que deseja bloquear. Cada alteração é auditada, invalida as sessões daquela pessoa na filial neste processo e fica na cópia lógica. O servidor confere restrições nas chamadas e repete a validação ao gravar. O cadastro central continua no arquivo privado de vínculos do provedor. A interface reduz privilégios e não cria identidades nem eleva o perfil máximo. Os administradores são geridos no diretório. Verifique novas alçadas e substitutos antes de suspender um aprovador.
+
+O painel de saúde em Configurações informa número de requisições, recusas e latência no processo atual e atrasos ou falhas da fila da filial. Os dados de telemetria reiniciam com o processo. O laboratório usa logs estruturados com horário, rota padrão, método, código, duração e ID de requisição. Não registra corpo, cookies ou parâmetros da URL. Use `docker compose --profile ops --profile worker logs --since 30m` para consulta conjunta. O envio a um coletor e a notificação da equipe de plantão precisam do destino autorizado.
+
+A identidade corporativa depende do provedor, configuração e evidência de MFA descritos em ambientes.md. Testes com provedor simulado comprovam o comportamento do cliente OIDC. Sem validação de um diretório real, mantenha o uso em demonstração.

@@ -1,0 +1,397 @@
+:root {
+  --nav: 248px;
+  --incoming: var(--accent);
+  --outgoing: #f5af73;
+}
+[data-theme="Areia"] {
+  --outgoing: #b74728;
+}
+.brand b {
+  font-weight: 780;
+  letter-spacing: -0.04em;
+}
+.brand b span {
+  font-weight: 470;
+}
+aside nav {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+aside nav a {
+  font-size: 0.83rem;
+  padding: 8px 10px;
+  min-height: 37px;
+}
+aside nav a svg {
+  flex: none;
+}
+aside nav small {
+  letter-spacing: 0.12em;
+}
+button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--sel);
+}
+.welcome main {
+  max-width: 1220px;
+  gap: 10%;
+}
+.welcome h1 {
+  font-size: clamp(3.5rem, 6.1vw, 6.3rem);
+  line-height: 1.01;
+}
+.welcome .panel {
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 25px 60px #05101412;
+}
+.welcome .callout {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.ribbon {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 122px;
+  margin-top: 38px;
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+.ribbon i {
+  background: var(--accent);
+  flex: 1;
+  max-width: 28px;
+  transform: skewX(-22deg);
+  transform-origin: bottom;
+  opacity: 0.85;
+}
+.ribbon i:nth-child(-n + 8) {
+  opacity: 0.47;
+}
+.ribbon i:nth-child(-n + 4) {
+  opacity: 0.24;
+}
+@media (min-width: 1031px) {
+  .slim {
+    --nav: 70px;
+  }
+  .slim .brand b,
+  .slim aside nav a span,
+  .slim aside nav a b,
+  .slim .person div,
+  .slim nav small {
+    display: none;
+  }
+  .slim .person,
+  .slim aside nav a,
+  .slim .lockup {
+    justify-content: center;
+  }
+  .slim nav > div {
+    border-bottom: 1px solid var(--rule);
+    padding: 9px 0;
+  }
+  .slim nav > div:empty {
+    display: none;
+  }
+  .slim .lockup {
+    padding: 4px;
+  }
+}
+@media (max-width: 1030px) {
+  .controls button.collapse {
+    display: none;
+  }
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.metrics button {
+  display: grid;
+  justify-content: stretch;
+  align-content: space-between;
+  gap: 13px;
+  text-align: left;
+  background: var(--panel);
+  padding: 20px;
+  font-weight: 510;
+  border-radius: 10px;
+}
+.metrics span,
+.metrics small {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--soft);
+}
+.metrics span svg {
+  color: var(--accent);
+  width: 18px;
+}
+.metrics small {
+  justify-content: space-between;
+}
+.metrics small svg {
+  width: 15px;
+}
+.metrics strong {
+  font: 750 clamp(1.35rem, 1.8vw, 1.86rem) Manrope;
+  letter-spacing: -0.04em;
+}
+.metrics button:first-child {
+  background: var(--sel);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--rule));
+}
+.dashboard .toolbar select {
+  width: auto;
+}
+.dashboard .toolbar small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dashboard i {
+  display: inline-block;
+  background: var(--incoming);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.dashboard .out {
+  background: var(--outgoing);
+}
+.executive {
+  display: grid;
+  grid-template-columns: 1.85fr minmax(285px, 1fr);
+  gap: 18px;
+}
+.chart {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 24px 0 16px;
+  padding: 0 4px;
+  background: repeating-linear-gradient(
+    to top,
+    transparent,
+    transparent 47px,
+    var(--rule) 47px,
+    var(--rule) 48px
+  );
+  background-size: 100% 192px;
+  background-repeat: no-repeat;
+}
+.chart > div {
+  flex: 1;
+  text-align: center;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  justify-content: center;
+  height: 192px;
+}
+.bars b {
+  background: var(--incoming);
+  min-width: 4px;
+  width: 28%;
+  max-width: 20px;
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+}
+.chart small {
+  margin-top: 6px;
+  font-size: 0.7rem;
+}
+.dashboard progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--accent);
+}
+.movement {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  gap: 22px;
+  padding: 12px 0;
+}
+.movement span {
+  flex: 1;
+}
+.movement b {
+  font-variant-numeric: tabular-nums;
+}
+.gridData > .toolbar {
+  margin: 6px 0 14px;
+  align-items: flex-start;
+}
+.gridData > .toolbar details[open] {
+  width: 100%;
+}
+.gridData > .toolbar details .fields {
+  margin: 15px 0;
+}
+.gridData th button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 1px;
+  min-height: 35px;
+  white-space: nowrap;
+}
+.gridData th button svg,
+.gridData summary svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+}
+.gridData .table-wrap {
+  overflow: auto;
+}
+.gridData td details[open] {
+  min-width: 185px;
+  white-space: normal;
+}
+.gridData th,
+.gridData td {
+  white-space: nowrap;
+}
+.gridData tbody tr:hover {
+  background: var(--sel);
+}
+.gridData td {
+  font-size: 0.86rem;
+}
+.gridData summary {
+  font-weight: 550;
+  color: var(--accent);
+  cursor: pointer;
+}
+.gridData .table-wrap:focus-visible {
+  outline-offset: -2px;
+}
+.dashboard details summary {
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--soft);
+}
+@media (max-width: 1180px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 840px) {
+  .executive {
+    grid-template-columns: 1fr;
+  }
+  .welcome .ribbon {
+    display: none;
+  }
+  .welcome h1 {
+    font-size: clamp(2rem, 8vw, 3.1rem);
+  }
+  .welcome main {
+    gap: 28px;
+    padding: 24px 0;
+  }
+  .welcome h1 br {
+    display: block;
+  }
+}
+@media (max-width: 560px) {
+  .metrics button {
+    padding: 12px;
+    gap: 8px;
+  }
+  .metrics {
+    gap: 8px;
+  }
+  .metrics span svg,
+  .metrics small svg {
+    display: none;
+  }
+  .metrics strong {
+    font-size: 1.1rem;
+  }
+  .movement {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .movement small {
+    width: 100%;
+  }
+  .chart > div:nth-child(even) small {
+    visibility: hidden;
+  }
+  .chart small {
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+  .chart {
+    gap: 0;
+  }
+  .gridData .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bars b {
+    animation: grow 0.42s ease-out both;
+  }
+  @media (min-width: 1031px) {
+    .workspace,
+    aside {
+      transition:
+        margin-left 0.2s ease,
+        width 0.2s ease;
+    }
+  }
+  .metrics button:hover {
+    transform: translateY(-2px);
+  }
+  .metrics button,
+  .gridData tbody tr {
+    transition:
+      transform 0.2s,
+      background-color 0.18s;
+  }
+  .finder[open] {
+    animation: enter 0.16s ease-out;
+  }
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
+}
+.dashboard progress,
+.dashboard progress::-webkit-progress-bar {
+  background: var(--rule);
+}
+.guide {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 480px) {
+  .step {
+    align-items: start;
+    gap: 8px;
+  }
+  .guide .callout {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

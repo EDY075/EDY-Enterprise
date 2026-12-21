@@ -1,0 +1,12 @@
+#include "tlpp-core.th"
+namespace edy.financeiro
+
+// Retorna o saldo em centavos ou -1 para uma baixa inválida.
+user function EDYBX(nSaldo as numeric, nBaixa as numeric) as numeric
+    if nBaixa <= 0 .or. nBaixa > nSaldo
+        return -1
+    endif
+    if Int(nBaixa) <> nBaixa .or. Int(nSaldo) <> nSaldo
+        return -1
+    endif
+return nSaldo - nBaixa

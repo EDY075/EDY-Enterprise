@@ -1,0 +1,11 @@
+groups:
+  - name: edy
+    rules:
+      - alert: ERPIndisponivel
+        expr: up{job="edy"} == 0
+        for: 1m
+      - alert: ERPErroDeServidor
+        expr: increase(edy_http_errors_total[5m]) > 0
+      - alert: ERPLentidao
+        expr: edy_http_p95_seconds > 2
+        for: 5m

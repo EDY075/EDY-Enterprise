@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Simulação parcial para o pedido PC-1048. Sem valor fiscal. -->
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe"><infNFe versao="4.00" Id="NFe35260112345678000199550010000010481123456780">
+<ide><mod>55</mod><serie>1</serie><nNF>1048</nNF><dhEmi>2026-01-02T10:00:00-03:00</dhEmi></ide>
+<emit><CNPJ>12345678000199</CNPJ><xNome>Ponto Digital</xNome></emit>
+<det nItem="1"><prod><cProd>MOU-100</cProd><qCom>100</qCom><vUnCom>79.90</vUnCom><vProd>7990.00</vProd></prod></det>
+<total><ICMSTot><vNF>7990.00</vNF></ICMSTot></total>
+</infNFe></NFe>

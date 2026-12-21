@@ -1,0 +1,51 @@
+{
+  "name": "edy-enterprise",
+  "version": "1.0.0-rc.3",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "worker:gateway": "node server/connectors.ts",
+    "worker:demo": "node server/worker.ts",
+    "build": "tsc -b && vite build",
+    "start": "node server/start.ts",
+    "test": "node --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "test:ui": "node tests/journey.mjs && node tests/buy-ui.mjs && node tests/ledger-ui.mjs && node tests/pages.mjs && node tests/accessibility.mjs",
+    "verify": "npm run build && npm test && npm run test:ui",
+    "delivery": "node infra/delivery.mjs",
+    "backup": "node server/backup-cycle.ts",
+    "test:pg": "node infra/check-postgres.mjs",
+    "portfolio": "vite build --mode portfolio --base ./ --outDir dist-public"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.10",
+    "fflate": "^0.8.4",
+    "jpeg-js": "^0.4.4",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^1.94.0",
+    "openid-client": "^6.9.1",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "swagger-ui-dist": "^5.36.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
+  }
+}
