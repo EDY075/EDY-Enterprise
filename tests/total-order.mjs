@@ -88,6 +88,17 @@ try {
   const id = await row.locator("td").first().innerText();
   await row.locator("summary").click();
   await save("Faturar");
+  await p.locator('aside nav a[href="#stock"]').click();
+  await p
+    .getByRole("combobox", { name: "Produto", exact: true })
+    .first()
+    .selectOption("FON-115");
+  const movement = await p
+    .locator("main tr")
+    .filter({ hasText: id })
+    .first()
+    .innerText();
+  assert.ok(movement.includes("20/12/2026"), movement);
   await p.selectOption(".profile select", "financeiro");
   await p.waitForURL("**/#home");
   await p.locator('aside nav a[href="#receivables"]').click();

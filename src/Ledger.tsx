@@ -1,3 +1,4 @@
+import { displayDate as fmt } from "./calendar";
 import { useState, useRef, useEffect } from "react";
 import type { FormEvent } from "react";
 import type { Data, Props, Invoice, Order } from "../shared.ts";
@@ -8,7 +9,6 @@ const total = (inv: Invoice) =>
   inv.lines.reduce((n, l) => n + l.qty * l.cents, 0);
 const today = () =>
   new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
-const fmt = (date: string) => date.slice(0, 10).split("-").reverse().join("/");
 const price = (v: FormDataEntryValue | null) => {
   const s = String(v).trim().replace(",", ".");
   return /^\d+([.]\d{1,2})?$/.test(s) ? Math.round(Number(s) * 100) : -1;

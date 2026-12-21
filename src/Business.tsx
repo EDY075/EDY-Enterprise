@@ -1,3 +1,4 @@
+import { businessDay, displayDate as date } from "./calendar";
 import { useState, type FormEvent } from "react";
 import type { Props, Party, Data } from "../shared";
 import { blank, today, sum, due } from "../server/business";
@@ -14,12 +15,6 @@ const money = (v: number) =>
   (v / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const cents = (v: unknown) =>
   Math.round(Number(String(v).replace(",", ".")) * 100);
-const calendar = new Intl.DateTimeFormat("sv-SE", {
-  timeZone: "America/Sao_Paulo",
-});
-const businessDay = (s: string) =>
-  s.length === 10 ? s : calendar.format(new Date(s));
-const date = (s: string) => businessDay(s).split("-").reverse().join("/");
 const form = (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
   return Object.fromEntries(new FormData(e.currentTarget));
