@@ -1,3 +1,5 @@
+import { splitExisting } from "./procurement-db.ts";
+import { documentKey, documentRevision } from "../shared.ts";
 import { saveBusiness } from "./commercial-db.ts";
 import {
   metadata,
@@ -205,6 +207,7 @@ export async function openStore(opts: {
         if (!Array.isArray(snapshot.data.orders)) {
           if (snapshot.data.storageVersion !== 5)
             throw Error("Versão de dados incompatível.");
+          await splitExisting(q, ids);
           continue;
         }
         await saveBusiness(q, ids, snapshot.data.business);
@@ -346,17 +349,19 @@ export async function openStore(opts: {
             revision: prior.revision,
           };
         }
+        const target = documentKey(action);
         const independent =
-          [
-            "biz.collect",
-            "biz.bill",
-            "biz.cancel",
-            "biz.budget",
-            "biz.expense",
-            "biz.party",
-          ].includes(action.type) &&
-          typeof action.id === "string" &&
-          !!action.id &&
+          (!!target ||
+            ([
+              "biz.collect",
+              "biz.bill",
+              "biz.cancel",
+              "biz.budget",
+              "biz.expense",
+              "biz.party",
+            ].includes(action.type) &&
+              typeof action.id === "string" &&
+              !!action.id)) &&
           Number.isSafeInteger(action.rev) &&
           version > 0 &&
           version < state.version;
@@ -370,9 +375,19 @@ export async function openStore(opts: {
           q,
           ids,
           state.data,
-          returnChanges ? action : undefined,
+          returnChanges && !stale ? action : undefined,
         );
-        if (stale) {
+        if (
+          target &&
+          action.rev !== undefined &&
+          (!Number.isSafeInteger(action.rev) ||
+            documentRevision(state.data, action) !== action.rev)
+        )
+          throw new Problem(
+            412,
+            "O documento foi alterado. Atualize os dados.",
+          );
+        if (stale && !target) {
           const b = state.data.business!;
           const rows =
             action.type === "biz.party"
@@ -408,6 +423,9 @@ export async function openStore(opts: {
             .filter((o) => baseline.get(o.id) !== JSON.stringify(o))
             .map((o) => o.id),
         );
+        if (target?.collection === "orders") changed.add(target.id);
+        for (const row of state.data.orders)
+          if (changed.has(row.id)) Object.assign(row, { rev: state.version });
         if (action.type.startsWith("biz."))
           await saveBusiness(q, ids, state.data.business);
         const documents = await persistDocuments(

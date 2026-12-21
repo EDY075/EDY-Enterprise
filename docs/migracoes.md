@@ -9,6 +9,8 @@ O servidor inicia o banco ao abrir o repositório. A primeira transação obtém
 | 3 | Evidências privadas, documento de pedido e índices de paginação |
 | 4 | Políticas de linha nas oito tabelas de negócio e perfil restrito do PGlite |
 | 5 | Documentos por ID, posição, RLS, persistência incremental e migração dos agregados legados |
+| 6 | Clientes, vendas, itens, recebimentos, centros de custo, despesas e leituras |
+| 7 | Linhas de recebimento, faturas e requisições, propostas e itens de cotação |
 
 A tabela técnica `edy_schema_migrations` registra versão, nome, resumo SHA-256 da definição, data e conta que aplicou a migração. Inspecione com uma conta autorizada.
 

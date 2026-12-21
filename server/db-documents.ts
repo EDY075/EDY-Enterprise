@@ -1,3 +1,4 @@
+import { header, writeParts, loadParts } from "./procurement-db.ts";
 import { loadBusiness } from "./commercial-db.ts";
 import type { Data, Action } from "../shared.ts";
 import type { Query } from "./db-projections.ts";
@@ -58,6 +59,18 @@ export async function persistDocuments(
       const prior = previous?.get(key);
       previous?.delete(key);
       if (prior !== undefined && prior === JSON.stringify(document)) continue;
+      if (
+        previous &&
+        [
+          "requests",
+          "receipts",
+          "issues",
+          "adjustments",
+          "invoices",
+          "jobs",
+        ].includes(collection)
+      )
+        Object.assign(document, { rev: version });
       modified.add(document_id);
       // A operação insere registros novos no início e mantém a ordem dos anteriores.
       updates.push({
@@ -77,8 +90,9 @@ export async function persistDocuments(
     AS r(collection text, document_id text, sort_key bigint, document jsonb)
    ON CONFLICT (zone,company,branch,collection,document_id)
    DO UPDATE SET document=excluded.document WHERE edy_documents_v1.document IS DISTINCT FROM excluded.document`,
-      [...ids, JSON.stringify(updates.slice(i, i + 1500))],
+      [...ids, JSON.stringify(updates.slice(i, i + 1500).map(header))],
     );
+  await writeParts(q, ids, updates);
   return changed;
 }
 
@@ -108,6 +122,7 @@ export async function hydrate(
     if (!collections.includes(k)) throw Error("Coleção não reconhecida.");
     d[k].push(r.document);
   }
+  await loadParts(q, ids, d);
   // Somente ações sem geração de identificadores de pedido ou regra global de alçada.
   if (workspace) {
     const recent = await q(

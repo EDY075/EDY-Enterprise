@@ -220,3 +220,39 @@ export type Props = {
   go: (page: string, id?: string) => void;
   focusId?: string;
 };
+
+// O servidor escolhe o agregado protegido a partir do comando.
+export const targets = {
+  "buy.submitRequest": "requests",
+  "buy.cancelRequest": "requests",
+  "buy.reviewRequest": "requests",
+  "buy.quote": "requests",
+  "buy.choose": "requests",
+  "buy.approveOrder": "orders",
+  "buy.cancelOrder": "orders",
+  "buy.receive": "orders",
+  "buy.decide": "receipts",
+  "buy.issue": "issues",
+  "ledger.invoice": "orders",
+  "ledger.cancelInvoice": "invoices",
+  "ledger.release": "invoices",
+  "ledger.settle": "invoices",
+  "ledger.reverse": "invoices",
+  "ledger.decide": "adjustments",
+  "admin.sync": "jobs",
+} as const;
+export function documentKey(a: Action) {
+  if (!Object.hasOwn(targets, a.type)) return;
+  const collection = targets[a.type as keyof typeof targets];
+  const id =
+    a.type === "buy.receive" || a.type === "ledger.invoice" ? a.orderId : a.id;
+  if (typeof id !== "string" || !id || id.length > 120) return;
+  return { collection, id };
+}
+export function documentRevision(data: Data, a: Action) {
+  const key = documentKey(a);
+  if (!key) return;
+  const record = data[key.collection].find((r) => r.id === key.id) as
+    { rev?: number } | undefined;
+  return record ? (record.rev ?? 0) : undefined;
+}

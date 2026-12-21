@@ -1,3 +1,4 @@
+import {procurementSchema,procurementTables} from "./procurement-db.ts";
 import {commercialSchema,commercialTables} from "./commercial-db.ts";
 import { createHash } from "node:crypto";
 import type { Query } from "./db-projections.ts";
@@ -133,6 +134,7 @@ const migrations = [
     ], local:["GRANT SELECT,INSERT,UPDATE,DELETE ON edy_documents_v1 TO edy_local_app"]
   },
 commercialSchema(prefix,policies),
+procurementSchema(prefix,policies),
 ].map((entry) => ({
   ...entry,
   checksum: createHash("sha256")
@@ -140,7 +142,7 @@ commercialSchema(prefix,policies),
     .digest("hex"),
 }));
 
-async function verifySchema(q: Query, local: boolean, split:boolean) {
+async function verifySchema(q: Query, local: boolean, version:number) {
   if (
     local &&
     !(
@@ -157,7 +159,7 @@ async function verifySchema(q: Query, local: boolean, split:boolean) {
     JOIN pg_policy p ON p.polrelid=c.oid
     WHERE n.nspname=current_schema() AND c.relkind='r' AND c.relrowsecurity AND c.relforcerowsecurity
     AND p.polname='edy_scope' AND p.polqual IS NOT NULL AND p.polwithcheck IS NOT NULL`);
-  const required=split?[...tables,'edy_documents_v1',...commercialTables]:tables
+  const required=[...tables,...(version>=5?['edy_documents_v1']:[]),...(version>=6?commercialTables:[]),...(version>=7?procurementTables:[])]
   if (required.some((t) => !checked.rows.some((r) => r.relname === t)))
     throw Error("Esquema incompleto ou isolamento de dados inválido.");
   await q("SELECT document,created_at FROM edy_orders_v1 LIMIT 0");
@@ -208,5 +210,5 @@ export async function migrate(q: Query, local: boolean, sourceOnly = false) {
         [step.version, step.name, step.checksum],
       );
     }
-  await verifySchema(q, local,!sourceOnly||history.length>=5);
+  await verifySchema(q, local,sourceOnly?history.length:migrations.length);
 }

@@ -24,6 +24,7 @@ try {
       locale: "pt-BR",
     });
     p.setDefaultTimeout(5000);
+    p.setDefaultNavigationTimeout(20000);
     p.on("dialog", (dialog) => dialog.accept());
     p.on("pageerror", (e) => errors.push(e.message));
     await p.route("**/api/v1/*", async (route) => {

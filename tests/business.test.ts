@@ -21,6 +21,46 @@ test("Ciclo comercial, estoque, recebimentos, saldos e versões de documento", a
       crypto.randomUUID(),
     );
   try {
+    const start = await db.read("sp");
+    const decide = (id: string) => ({
+      type: "buy.decide",
+      id,
+      decision: "approve",
+      rev: 0,
+    });
+    const one = await db.apply(
+      { id: "gestor", name: "Gestor", role: "gestor", branchId: "sp" },
+      decide("REC-2046"),
+      start.version,
+      crypto.randomUUID(),
+      true,
+    );
+    const two = await db.apply(
+      { id: "gestor", name: "Gestor", role: "gestor", branchId: "sp" },
+      decide("REC-2044"),
+      start.version,
+      crypto.randomUUID(),
+      true,
+    );
+    assert.equal(two.changedOrderIds, undefined);
+    assert.equal(two.data.orders.length, start.data.orders.length);
+    assert.equal(
+      two.data.receipts.find((r) => r.id === "REC-2046")?.status,
+      "aprovado",
+    );
+    assert.equal(
+      two.data.receipts.find((r) => r.id === "REC-2044")?.status,
+      "aprovado",
+    );
+    await assert.rejects(
+      run("gestor", decide("REC-2046"), start.version),
+      /alterado/,
+    );
+    await assert.rejects(
+      run("gestor", decide("REC-2046"), two.version),
+      /alterado/,
+    );
+    assert.equal(one.version + 1, two.version);
     const initial = await db.read("sp");
     const [x, y] = initial.data.business!.budgets;
     const update = (r: typeof x) => ({

@@ -31,3 +31,9 @@ A leitura final por `db.dump()` cruza as projeções do banco com os registros. 
 O comando imprime JSON com o motor, as contagens, a duração entre a primeira leitura ou decisão e a última repetição, o percentil 95 em milissegundos por grupo e os totais reconciliados. O tempo inclui o recebimento do JSON pelo cliente HTTP. Abertura do banco, logins e auditoria final ficam fora da medição. O indicador `verified` confirma as verificações de consistência. A quantidade de sessões HTTP difere do tamanho do pool PostgreSQL.
 
 Em 20/12/2026, a execução de validação com PGlite em memória passou com as 521 respostas esperadas. A duração foi de 1.023 ms, com percentil 95 de 135 ms nas consultas e 137 ms nas gravações aceitas. Os tempos são específicos dessa execução. O teste cobre colisões deliberadas em dez pedidos. Use `tests/load.mjs` separadamente para avaliar 100 mil pedidos. A leitura do percentil de apenas dez decisões aprovadas serve como referência inicial e não constitui um compromisso de desempenho.
+
+## Revisão do documento na RC3
+
+Em uma ação sobre documento existente, envie `rev` no corpo da ação junto com If-Match. Documentos legados ainda sem o campo começam na revisão zero. O servidor determina pelo tipo da ação qual documento conferir. Por exemplo, uma decisão sobre uma conferência usa a revisão da conferência e a entrada de um recebimento usa a revisão do pedido. Uma revisão conflitante resulta em HTTP 412, até quando a versão da filial informada coincide. A interface envia o campo automaticamente para os documentos disponíveis.
+
+No caso de duas decisões independentes com a mesma versão inicial da filial, a segunda pode ser processada se seu documento continuar intacto. A resposta nesse caso repõe o estado completo. Comandos agregados e operações sem revisão própria exigem a versão corrente. A linha da filial continua bloqueada durante a transação para proteger saldo, numeração e idempotência. Consulte `tests/business.test.ts`.

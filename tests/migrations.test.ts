@@ -1,3 +1,4 @@
+import { procurementTables } from "../server/procurement-db.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -48,7 +49,7 @@ test("esquema novo, falha transacional, reaplicação e histórico alterado", as
     const history = (await db.query<any>(manifest)).rows;
     assert.deepEqual(
       history.map((r) => r.version),
-      [1, 2, 3, 4, 5, 6],
+      [1, 2, 3, 4, 5, 6, 7],
     );
     assert.ok(
       history.every(
@@ -99,6 +100,8 @@ test("adoção do banco sem histórico preserva pedidos, revisão e idempotênci
       await pg.query("UPDATE edy_branch_v1 SET data=$1::jsonb", [
         JSON.stringify(original.branches[0].data),
       ]);
+      for (const table of procurementTables.toReversed())
+        await pg.query("DROP TABLE " + table);
       await pg.query("DROP TABLE edy_documents_v1");
       await pg.query("ALTER TABLE edy_orders_v1 DROP COLUMN sort_key");
       await pg.query("DROP TABLE edy_schema_migrations");

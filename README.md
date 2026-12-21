@@ -8,6 +8,8 @@
 
 A versão 1.0.0-rc.3 inclui cadastro de clientes e fornecedores, pedidos de venda, contas a receber, caixa, orçamento, importação de XML de NF-e, notificações e relatórios PDF, XLSX e CSV. Na demonstração pública, entre como Gestor e use somente dados fictícios. As alterações ficam na aba e podem ser reiniciadas.
 
+[Assista ao caso PC-1048 no portfólio](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-enterprise#demonstracao) · [Verificações no GitHub Actions](https://github.com/EDY075/EDY-Enterprise/actions)
+
 ## Arquitetura
 
 ```mermaid
@@ -72,7 +74,7 @@ Fique na **Matriz SP**. Troque o perfil após concluir cada etapa. O pedido inic
 
 A interface em React 19 e TypeScript consome o Fastify em `/api/v1`. O servidor autentica, verifica filial, permissão, revisão e repetição, executa o domínio e persiste os registros e a auditoria na transação. O banco local é PGlite. Há suporte a PostgreSQL externo e configuração para OIDC. A instalação local não exige credenciais.
 
-A RC3 inclui seis migrações versionadas, persistência incremental por documento, busca no PostgreSQL, revisão por filial, permissões, fila separada e cópias verificadas. A integração com a TOTVS é um contrato de saída em homologação e exige uma ponte externa.
+A RC3 inclui sete migrações versionadas, persistência incremental por documento, busca no PostgreSQL, revisão por documento e filial, permissões, fila separada e cópias verificadas. A integração com a TOTVS é um contrato de saída em homologação e exige uma ponte externa.
 
 - [Execução e implantação local](docs/entrega.md)
 - [Ambientes e credenciais](docs/ambientes.md)

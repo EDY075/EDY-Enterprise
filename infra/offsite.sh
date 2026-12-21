@@ -12,5 +12,6 @@ while true; do
     restic --no-cache check
   fi
   set --
+  if [ "${EDY_OFFSITE_ONCE:-0}" = 1 ]; then exit 0; fi
   sleep 3600
 done

@@ -1,3 +1,4 @@
+import { documentRevision } from "../shared";
 import Business, { notices } from "./Business";
 import {
   LayoutDashboard,
@@ -321,6 +322,8 @@ function App() {
     guard.current = true;
     setBusy(true);
     const key = crypto.randomUUID();
+    const revision = documentRevision(state.data, a);
+    if (revision !== undefined) a = { ...a, rev: revision };
     try {
       const headers = {
         "X-CSRF": session.csrf,

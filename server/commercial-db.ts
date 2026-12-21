@@ -104,6 +104,11 @@ export async function saveBusiness(
   }
 }
 export async function loadBusiness(q: Query, ids: string[], d: Data) {
+  if (
+    !(await q("SELECT to_regclass('edy_clients_v1') IS NOT NULL AS present"))
+      .rows[0].present
+  )
+    return;
   const b = (d.business = blank());
   const sql =
     names
