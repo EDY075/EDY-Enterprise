@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292" role="img" aria-labelledby="title desc">
+  <title id="title">EDY Enterprise · ERP de distribuição</title>
+  <desc id="desc">Do pedido ao caixa. Os pagamentos de 500 e 700 reais completam a venda de 1.200 reais.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".52">
+      <stop stop-color="#0b1b1d"/><stop offset="1" stop-color="#122e30"/>
+    </linearGradient>
+    <pattern id="bars" width="7" height="68" patternUnits="userSpaceOnUse">
+      <rect width="4.5" height="68" rx="1" fill="#bcf67b"/>
+    </pattern>
+    <pattern id="balance" width="7" height="68" patternUnits="userSpaceOnUse">
+      <rect width="4.5" height="68" rx="1" fill="#88c7c5"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="292" fill="url(#bg)" rx="18"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#f4f5ef">
+    <g transform="translate(55 87) scale(1.79)" fill="#bcf67b">
+      <path d="M3 3h34L28 12H3Zm0 13h27l-9 9H3Zm0 13h21l8-8 6 6-10 10H3Z"/>
+    </g>
+    <text x="142" y="147" font-size="65" letter-spacing="-2.6"><tspan font-weight="750">EDY</tspan> Enterprise</text>
+    <text x="61" y="207" font-size="28" fill="#bdd2cf">ERP de distribuição · Do pedido ao caixa</text>
+    <path d="M696 56v180" stroke="#3b5554"/>
+    <g transform="translate(759 0)">
+      <text y="83" font-size="24" font-weight="600">Total recebido</text>
+      <text x="381" y="83" text-anchor="end" font-size="33" font-weight="700" fill="#bcf67b">R$ 1.200</text>
+      <rect y="113" width="157" height="56" fill="url(#bars)"/>
+      <rect x="161" y="113" width="220" height="56" fill="url(#balance)"/>
+      <text y="213" font-size="25" fill="#bcf67b">R$ 500</text>
+      <text x="161" y="213" font-size="25" fill="#a2dcda">R$ 700</text>
+    </g>
+  </g>
+</svg>

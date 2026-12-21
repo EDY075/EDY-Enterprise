@@ -1,0 +1,103 @@
+1
+00:00:00,600 --> 00:00:03,170
+Você vendeu R$ 1.200 a prazo.
+
+2
+00:00:03,200 --> 00:00:05,990
+Já pode contar com esse dinheiro pra pagar uma conta?
+
+3
+00:00:06,020 --> 00:00:09,700
+Pra descobrir, vamos acompanhar um pedido no EDY Enterprise.
+
+4
+00:00:09,730 --> 00:00:11,620
+Esse sistema conecta quem vende,
+
+5
+00:00:11,650 --> 00:00:14,500
+quem cuida do estoque e quem recebe o dinheiro.
+
+6
+00:00:14,530 --> 00:00:17,340
+No painel, o caixa líquido mostra quanto entrou,
+
+7
+00:00:17,370 --> 00:00:20,010
+menos o que saiu, nos últimos 30 dias.
+
+8
+00:00:20,040 --> 00:00:24,320
+Agora, em Vendas, eu escolho o cliente e o produto.
+
+9
+00:00:24,350 --> 00:00:28,170
+São seis fones com microfone, a R$ 200 cada.
+
+10
+00:00:28,200 --> 00:00:31,530
+Aqui já dá pra conferir o total. R$ 1.200.
+
+11
+00:00:31,560 --> 00:00:32,980
+Agora, eu salvo o pedido.
+
+12
+00:00:34,780 --> 00:00:36,420
+Quando eu clico em Faturar,
+
+13
+00:00:36,450 --> 00:00:40,300
+a loja registra a venda e dá saída nos seis fones.
+
+14
+00:00:41,370 --> 00:00:44,830
+Dos 24 que estavam no estoque, sobraram 18.
+
+15
+00:00:45,560 --> 00:00:47,560
+E o caixa? Continua igual.
+
+16
+00:00:47,590 --> 00:00:49,960
+O cliente ainda não pagou.
+
+17
+00:00:49,990 --> 00:00:52,510
+Em Contas a receber, eu abro o pedido
+
+18
+00:00:52,540 --> 00:00:55,360
+e registro o primeiro pagamento, de R$ 500.
+
+19
+00:00:56,320 --> 00:00:59,780
+O sistema já mostra quanto falta. R$ 700.
+
+20
+00:00:59,810 --> 00:01:01,110
+Quando o cliente paga o restante,
+
+21
+00:01:01,140 --> 00:01:03,270
+eu registro a segunda entrada.
+
+22
+00:01:04,190 --> 00:01:06,650
+Pronto. A dívida foi quitada.
+
+23
+00:01:06,680 --> 00:01:09,160
+No fluxo de caixa, dá pra conferir os dois pagamentos
+
+24
+00:01:09,190 --> 00:01:11,490
+pelo número do pedido.
+
+25
+00:01:11,520 --> 00:01:13,990
+De volta ao painel, olha a diferença.
+
+26
+00:01:14,020 --> 00:01:17,220
+Agora sim, os R$ 1.200 entraram no caixa.

@@ -1,5 +1,7 @@
 # Da venda ao caixa
 
+Para reproduzir a venda de seis fones, siga o [roteiro do vídeo](../README.md#repita-a-venda-do-vídeo). O exercício abaixo usa duas unidades e inclui a validação de uma referência repetida.
+
 1. Entre como gestor na Matriz SP. Abra **Clientes e fornecedores**, registre um cliente fictício e confira os contatos e o prazo. A validação de CPF/CNPJ é de formato.
 2. Em **Vendas**, escolha o cliente e o depósito Principal. Use duas unidades de FON-115. Fature o pedido e confira a saída no estoque. A fatura comercial gera saldo em aberto e não emite nota fiscal.
 3. Mude para Financeiro. Em **Contas a receber**, registre parte do valor com uma referência nova. Tente repetir a referência e confira a recusa. Quite o restante com outra referência e confira o fluxo de caixa.
@@ -11,7 +13,7 @@
 
 A migração 6 separa clientes, vendas, itens vendidos, recebimentos, orçamentos, despesas e leituras em tabelas por empresa e filial. As chaves externas ligam o recebimento à venda e a despesa ao orçamento. A migração 7 remove os conjuntos de itens de recebimentos, faturas, requisições e propostas dos documentos JSONB. Os itens são vinculados por chaves externas em cinco tabelas. A revisão individual protege esses documentos, pedidos, pendências, ajustes, cadastros, vendas e centros de custo. A API pode aceitar uma revisão de filial antiga se o documento indicado continuar na revisão esperada. As operações ainda usam uma transação serializada na filial. Cabeçalhos operacionais e registros de auditoria ainda usam JSONB. Mudanças globais e comandos sem revisão continuam protegidos pela versão da filial.
 
-Na versão de servidor, a [interface Swagger](http://127.0.0.1:3280/docs) carrega o contrato local. Faça login no ERP no mesmo host e use a filial `sp` no cabeçalho X-Branch. Testes interativos limitados a leituras. Consulte [ambientes](ambientes.md) para configurar um provedor corporativo OIDC com HTTPS e MFA para papéis privilegiados. A conta de demonstração não autentica usuários reais.
+A interface Swagger carrega o contrato local [no Node.js](http://127.0.0.1:3281/docs) ou [no Docker](http://127.0.0.1:3280/docs). Faça login no ERP no mesmo host e use a filial `sp` no cabeçalho X-Branch. Testes interativos limitados a leituras. Consulte [ambientes](ambientes.md) para configurar um provedor corporativo OIDC com HTTPS e MFA para papéis privilegiados. A conta de demonstração não autentica usuários reais.
 
 ## Operação
 
