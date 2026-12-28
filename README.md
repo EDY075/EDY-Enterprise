@@ -80,6 +80,13 @@ O projeto inclui [adaptadores de saída para Protheus e Fluig](docs/conectores.m
 
 ## Instalação a partir do código
 
+[Baixe o código em ZIP](https://github.com/EDY075/EDY-Enterprise/archive/refs/heads/main.zip) e extraia a pasta ou clone o repositório pelo terminal.
+
+```sh
+git clone https://github.com/EDY075/EDY-Enterprise.git
+cd EDY-Enterprise
+```
+
 Use **Node.js 24** e execute na raiz do repositório.
 
 ```sh
