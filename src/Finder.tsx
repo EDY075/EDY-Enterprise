@@ -19,9 +19,22 @@ export default function Finder({
   const [q, change] = useState(""),
     [selected, pick] = useState(0),
     [open, show] = useState(false);
-  const [more, setMore] = useState<Order[]>([]);
-  const [status, note] = useState("");
-  const term = clean(q.trim());
+  const [result, setResult] = useState<{
+    query: string;
+    revision: number | undefined;
+    orders: Order[];
+    message: string;
+    stale?: boolean;
+  }>();
+  const query = q.trim();
+  const remote = Boolean(open && query && p.queryOrders && pages.orders);
+  const currentResult =
+    remote && result?.query === query && result.revision === p.revision
+      ? result
+      : undefined;
+  const more = currentResult?.orders ?? [];
+  const status = remote ? (currentResult?.message ?? "Buscando pedidos…") : "";
+  const term = clean(query);
   const hits: Hit[] = [];
   const append = (h: Hit) => {
     if (pages[h.page] && clean(h.title + " " + h.detail).includes(term))
@@ -59,7 +72,7 @@ export default function Finder({
         title: item.name,
         detail: "Estoque · " + item.sku,
       });
-    if (pages.orders) {
+    if (pages.orders && (!remote || (currentResult && !currentResult.stale))) {
       const orders = new Map([...more, ...d.orders].map((o) => [o.id, o]));
       for (const order of orders.values()) {
         if (hits.length >= 40) break;
@@ -78,6 +91,7 @@ export default function Finder({
   const index = Math.min(selected, Math.max(0, hits.length - 1));
   function launch() {
     change("");
+    setResult(undefined);
     pick(0);
     show(true);
     modal.current?.showModal();
@@ -108,28 +122,40 @@ export default function Finder({
     return () => window.removeEventListener("keydown", shortcut);
   }, [p.actor.id, p.actor.branchId]);
   useEffect(() => {
-    setMore([]);
-    note("");
-    if (!open || !q.trim() || !p.queryOrders || !pages.orders) return;
+    if (!remote || !p.queryOrders) return;
+    const { revision, queryOrders } = p;
+    const context = { query, revision };
     let current = true;
-    note("Buscando pedidos…");
     const timer = setTimeout(() => {
-      p.queryOrders!(new URLSearchParams({ limit: "10", q: q.trim() }))
+      queryOrders(new URLSearchParams({ limit: "10", q: query }))
         .then((r) => {
-          if (current) {
-            setMore(r.items);
-            note(r.nextCursor ? "Refine a busca para ver mais pedidos." : "");
-          }
+          if (!current) return;
+          const stale = r.version !== revision;
+          setResult({
+            ...context,
+            stale,
+            orders: stale ? [] : r.items,
+            message: stale
+              ? "A fila mudou. Feche a busca e atualize a filial."
+              : r.nextCursor
+                ? "Refine a busca para ver mais pedidos."
+                : "",
+          });
         })
         .catch(() => {
-          if (current) note("Consulta de pedidos indisponível.");
+          if (current)
+            setResult({
+              ...context,
+              orders: [],
+              message: "Consulta de pedidos indisponível.",
+            });
         });
     }, 200);
     return () => {
       current = false;
       clearTimeout(timer);
     };
-  }, [q, open, p.revision]);
+  }, [q, remote, p.revision]);
   useEffect(() => {
     if (open)
       modal.current
@@ -177,9 +203,16 @@ export default function Finder({
               onChange={(e) => {
                 change(e.target.value);
                 pick(0);
-                setMore([]);
+                setResult(undefined);
               }}
               onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing) return;
+                if (e.key === "Escape") {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  modal.current?.close();
+                  return;
+                }
                 if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                   e.preventDefault();
                   pick(
