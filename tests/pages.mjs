@@ -40,7 +40,8 @@ try {
   const initial = await res.json();
   assert.ok(initial.ordersPartial && initial.data.orders.length < 50);
   await p.locator('aside a[href="#orders"]').click();
-  await p.locator("main details").first().waitFor();
+  await p.locator('aside a[href="#orders"][aria-current]').waitFor();
+  await p.locator("main details summary").filter({hasText: "PC-"}).first().waitFor();
   assert.equal(await p.locator("main details").count(), 8);
   await click("Próxima");
   await p.getByText("Página 2", { exact: true }).waitFor();
