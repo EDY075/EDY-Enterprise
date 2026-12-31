@@ -224,6 +224,21 @@ function App() {
   );
   const actor = session?.actor,
     branch = session?.branches.find((b) => actor?.branchId === b.id);
+  const [branchQuery, setBranchQuery] = useState("");
+  const companies = new Map<string, Session["branches"]>();
+  for (const unit of session?.branches ?? []) {
+    const group = companies.get(unit.company) ?? [];
+    group.push(unit);
+    companies.set(unit.company, group);
+  }
+  function changeBranch(id: string) {
+    const target = session?.branches.find(b => b.id === id);
+    if (!target || id === actor?.branchId || busy) return;
+    if (confirm("Trocar de filial? Destino: " + target.company + " / " + target.name +
+        ". Conclua ou salve a edição em andamento antes de continuar.")) {
+      void access("branch", { branchId: id });
+    }
+  }
   const guard = useRef(false),
     drawerBtn = useRef<HTMLButtonElement>(null),
     timer = useRef<number | undefined>(undefined);
@@ -305,6 +320,7 @@ function App() {
         : undefined;
       setState(result);
       setSession(s);
+      if (op !== "session") setBranchQuery("");
       setToast(undefined);
       if (op !== "session")
         go(portfolio && s.actor?.role === "gestor" ? "dashboard" : "home");
@@ -615,19 +631,12 @@ function App() {
               aria-label="Filial"
               disabled={busy}
               value={actor.branchId}
-              onChange={(e) => {
-                if (
-                  confirm(
-                    "Trocar de filial? Conclua ou salve a edição em andamento antes de continuar.",
-                  )
-                )
-                  void access("branch", { branchId: e.target.value });
-              }}
+              onChange={(e) => changeBranch(e.target.value)}
             >
-              {session.branches.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
+              {[...companies].map(([company, units]) => (
+                <optgroup key={company} label={company}>
+                  {units.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+                </optgroup>
               ))}
             </select>
           </label>
@@ -691,6 +700,31 @@ function App() {
             )}
           </div>
           <h1>{titles[page]}</h1>
+          {(page === "dashboard" || page === "home") && (
+            <details className="branch-map" key={actor.id + actor.branchId}>
+              <summary>Empresas e filiais · {branch?.name}</summary>
+              <label>Buscar nos meus acessos
+                <input type="search" value={branchQuery} maxLength={80}
+                  onChange={e => setBranchQuery(e.target.value)}
+                  placeholder="Empresa, filial ou código" />
+              </label>
+              {(() => {
+                const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+                const query = normalize(branchQuery.trim());
+                const groups = [...companies].flatMap(([company, units]) => {
+                  const matches = units.filter(b => normalize([company,b.name,b.id].join(" ")).includes(query));
+                  return matches.length ? [<section key={company}>
+                    <h2>{company}</h2>
+                    {matches.map(b => <button type="button" key={b.id} disabled={busy || b.id === actor.branchId}
+                      onClick={() => changeBranch(b.id)}>
+                      {b.name} · {b.id}{b.id === actor.branchId ? " · Atual" : ""}
+                    </button>)}
+                  </section>] : [];
+                });
+                return groups.length ? groups : <p role="status">Nenhuma filial encontrada.</p>;
+              })()}
+            </details>
+          )}
           <Boundary
             key={[actor.id, actor.branchId, page, route.focusId].join(":")}
           >

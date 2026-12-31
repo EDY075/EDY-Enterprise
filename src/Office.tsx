@@ -656,16 +656,17 @@ function Reports({ data: d, actor, send }: Props) {
         <Grid
           key={kind}
           name={kind}
+          queryKey={JSON.stringify([q, start, end])}
           heads={h}
           rows={visible}
-          tools={(titles, rows) =>
+          tools={(titles, count, exportRows) =>
             ["admin", "financeiro", "gestor"].includes(actor.role) && (
               <div className="actions">
                 {["PDF", "Excel", "CSV"].map((fmt) => (
                   <button
                     key={fmt}
-                    onClick={() => download(fmt, titles, rows)}
-                    disabled={!rows.length}
+                    onClick={() => download(fmt, titles, exportRows())}
+                    disabled={!count}
                   >
                     <Download />
                     {fmt}
@@ -676,8 +677,8 @@ function Reports({ data: d, actor, send }: Props) {
           }
         />
         <small>
-          Os arquivos respeitam os filtros e as colunas visíveis. Indicadores
-          por período.
+          A exportação inclui todas as páginas filtradas e apenas as colunas
+          visíveis. Indicadores por período.
         </small>
       </section>
     </div>

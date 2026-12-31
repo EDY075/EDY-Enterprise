@@ -30,6 +30,20 @@ try {
   await p.getByText("Entrar na demonstração").click();
   await p.waitForSelector('aside [href="#dashboard"][aria-current]');
   await p.evaluate(() => document.fonts.ready);
+  const map = p.locator(".branch-map");
+  await map.locator("summary").click();
+  assert.equal(await map.locator("section").count(), 2);
+  await map.locator("input").fill("niteroi");
+  assert.equal(await map.locator("button").count(), 1);
+  p.once("dialog", dialog => dialog.dismiss());
+  await map.locator("button").click();
+  assert.equal(await p.locator('[aria-label="Filial"]').inputValue(), "sp");
+  p.once("dialog", dialog => dialog.accept());
+  await map.locator("button").click();
+  await p.waitForFunction(() => document.querySelector('header .branch select')?.value === 'niteroi');
+  p.once("dialog", dialog => dialog.accept());
+  await p.selectOption('[aria-label="Filial"]', "sp");
+  await p.waitForFunction(() => document.querySelector('header .branch select')?.value === 'sp');
   const nav = async (id) => {
     await p.evaluate((id) => (location.hash = id), id);
     await p.waitForSelector('aside [href="#' + id + '"][aria-current]', {

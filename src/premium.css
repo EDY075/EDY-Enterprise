@@ -416,3 +416,27 @@ button[aria-pressed="true"] {
     justify-content: space-between;
   }
 }
+
+.gridPager,
+.gridPager > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gridPager {
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.gridPager button.ghost {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+}
+.branch-map { margin: 0 0 1rem; overflow-wrap: anywhere; }
+.branch-map summary { cursor: pointer; padding: .6rem 0; font-weight: 600; }
+.branch-map label { display: grid; gap: .4rem; max-width: 28rem; }
+.branch-map input { min-width: 0; width: 100%; }
+.branch-map section { margin: 1rem 0; }
+.branch-map button { min-height: 44px; white-space: normal; max-width: 100%; margin: .25rem .4rem .25rem 0; }

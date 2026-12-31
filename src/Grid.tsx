@@ -1,29 +1,38 @@
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowUp,
   ChevronsUpDown,
+  ChevronsLeft,
+  ChevronsRight,
+  ChevronLeft,
+  ChevronRight,
   SlidersHorizontal,
 } from "lucide-react";
 type Cell = string | number;
+const PAGE_SIZE = 25;
+
 export function Grid({
   name,
   heads,
   rows,
   action,
   tools,
+  queryKey = "",
 }: {
   name: string;
+  queryKey?: string;
   heads: string[];
   rows: Cell[][];
   action?: (n: number) => ReactNode;
-  tools?: (h: string[], r: Cell[][]) => ReactNode;
+  tools?: (h: string[], count: number, exportRows: () => Cell[][]) => ReactNode;
 }) {
   const key = "edy.grid." + name + "." + heads.join("|");
   const [sort, setSort] = useState(-1),
     [asc, order] = useState(true),
-    [filters, set] = useState<Record<number, string>>({}),
-    [count, more] = useState(25);
+    [filters, set] = useState<Record<number, string>>({});
+  const scope = JSON.stringify([queryKey, filters, sort, asc]);
+  const [position, setPosition] = useState({ scope, page: 1 });
   const [visible, toggle] = useState<number[]>(() => {
     try {
       const v = JSON.parse(localStorage.getItem(key) || "null");
@@ -36,25 +45,38 @@ export function Grid({
     } catch {}
     return heads.map((_, i) => i);
   });
-  const norm = (s: Cell) =>
-    String(s)
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
-  const list = rows
-    .map((r, i) => ({ r, i }))
-    .filter(({ r }) =>
-      Object.entries(filters).every(([i, s]) => norm(r[+i]).includes(norm(s))),
-    );
-  const cmp = new Intl.Collator("pt-BR", {
-    numeric: true,
-    sensitivity: "base",
-  });
-  if (sort >= 0)
-    list.sort(
-      ({ r: a }, { r: b }) =>
-        (asc ? 1 : -1) * cmp.compare(String(a[sort]), String(b[sort])),
-    );
+  const list = useMemo(() => {
+    const norm = (s: Cell) =>
+      String(s)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    const terms = Object.entries(filters)
+      .filter(([, s]) => s)
+      .map(([i, s]) => [Number(i), norm(s)] as const);
+    const indexed = rows.map((r, i) => ({ r, i }));
+    const result = terms.length
+      ? indexed.filter(({ r }) =>
+          terms.every(([i, s]) => norm(r[i]).includes(s)),
+        )
+      : indexed;
+    if (sort >= 0) {
+      const cmp = new Intl.Collator("pt-BR", {
+        numeric: true,
+        sensitivity: "base",
+      });
+      result.sort(
+        ({ r: a }, { r: b }) =>
+          (asc ? 1 : -1) * cmp.compare(String(a[sort]), String(b[sort])),
+      );
+    }
+    return result;
+  }, [rows, filters, sort, asc]);
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const page = scope === position.scope ? Math.min(position.page, pages) : 1;
+  if (scope !== position.scope || page !== position.page)
+    setPosition({ scope, page });
+  const start = (page - 1) * PAGE_SIZE;
   const cols = heads.map((_, i) => i).filter((i) => visible.includes(i));
   return (
     <div className="gridData">
@@ -106,9 +128,44 @@ export function Grid({
         </details>
         {tools?.(
           cols.map((i) => heads[i]),
-          list.map(({ r }) => cols.map((i) => r[i])),
+          list.length,
+          () => list.map(({ r }) => cols.map((i) => r[i])),
         )}
       </div>
+      {pages > 1 && (
+        <div
+          role="group"
+          aria-label={"Paginação de " + name}
+          className="gridPager"
+        >
+          <small aria-live="polite" aria-atomic="true">
+            Página {page} de {pages} · Linhas {start + 1}–
+            {Math.min(start + PAGE_SIZE, list.length)}
+          </small>
+          <div>
+            {(
+              [
+                ["Primeira página", 1, ChevronsLeft],
+                ["Página anterior", page - 1, ChevronLeft],
+                ["Próxima página", page + 1, ChevronRight],
+                ["Última página", pages, ChevronsRight],
+              ] as const
+            ).map(([label, target, Icon]) => (
+              <button
+                key={label}
+                type="button"
+                className="ghost"
+                title={label}
+                aria-label={label}
+                disabled={target === page || target < 1 || target > pages}
+                onClick={() => setPosition({ scope, page: target })}
+              >
+                <Icon aria-hidden="true" size={18} />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="table-wrap" tabIndex={0} role="region" aria-label={name}>
         <table>
           <thead>
@@ -141,7 +198,7 @@ export function Grid({
             </tr>
           </thead>
           <tbody>
-            {list.slice(0, count).map(({ i, r }) => (
+            {list.slice(start, start + PAGE_SIZE).map(({ i, r }) => (
               <tr key={i}>
                 {cols.map((j) => (
                   <td key={j}>{r[j]}</td>
@@ -154,9 +211,6 @@ export function Grid({
       </div>
       {!list.length && (
         <p className="empty">Nenhum registro com esses filtros.</p>
-      )}
-      {count < list.length && (
-        <button onClick={() => more(count + 50)}>Mostrar mais</button>
       )}
     </div>
   );
